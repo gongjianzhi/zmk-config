@@ -3,9 +3,7 @@ manifest:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
     # Additional modules containing boards/shields/custom code can be listed here as well
-    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
-    - name: badjeff
-      url-base: https://github.com/badjeff
+    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects 
     - name: gongjianzhi
       url-base: https://github.com/gongjianzhi
   projects:
@@ -13,11 +11,5 @@ manifest:
       remote: gongjianzhi
       revision: main
       import: app/west.yml
-    - name: zmk-analog-input-driver
-      remote: gongjianzhi
-      revision: main
-    - name: zmk-input-processor-report-rate-limit
-      remote: badjeff
-      revision: main
   self:
     path: config

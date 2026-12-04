@@ -70,44 +70,6 @@
         triggers-per-rotation = <20>;
     };
 
-    anin0: analog_input_0 {
-        compatible = "zmk,analog-input";
-        sampling-hz = <120>;
-        y-ch {
-            io-channels = <&adc 5>; // <--- see ain-map.png for nRF52840
-            mv-mid = <1620>;
-            mv-min-max = <1250>;
-            mv-deadzone = <50>;
-            scale-multiplier = <2>;
-            scale-divisor = <70>;
-            invert;
-            evt-type = <INPUT_EV_REL>;
-            input-code = <INPUT_REL_Y>;
-        };
-        x-ch {
-            io-channels = <&adc 7>; // <--- see ain-map.png for nRF52840
-            mv-mid = <1704>;
-            mv-min-max = <1250>;
-            mv-deadzone = <50>;
-            scale-multiplier = <2>;
-            scale-divisor = <70>;
-            invert;
-            evt-type = <INPUT_EV_REL>;
-            input-code = <INPUT_REL_X>;
-
-            /* enable report mode for gamepad axis or knob */
-            /* to only call input_report on quantquantized value is updated */
-            /* NOTE: mouse input does NOT need this */
-            // report-on-change-only;
-
-        };
-    }; 
-
-    joystick_listener: joystick_listener {
-        compatible = "zmk,input-listener";
-        status = "disabled";
-    };
-
     split_inputs {
         #address-cells = <1>;
         #size-cells = <0>;
@@ -116,13 +78,6 @@
             compatible = "zmk,input-split";
             reg = <0>;
         };
-    };
-
-    joystick_listener_right: joystick_listener_right {
-        compatible = "zmk,input-listener";
-        status = "disabled";
-        device = <&joystick_split>;
-        input-processors = <&zip_xy_scaler 1 8>, <&zip_xy_to_scroll_mapper>;
     };
 };
 
