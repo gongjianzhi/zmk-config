@@ -10,9 +10,7 @@
     transform = <&default_transform>; // Label of the matrix transform this layout uses
 };
 
-&adc {
-	status = "okay";
-};
+
 
 / {
     chosen {
@@ -70,15 +68,10 @@
         triggers-per-rotation = <20>;
     };
 
-    split_inputs {
-        #address-cells = <1>;
-        #size-cells = <0>;
+    
 
-        joystick_split: joystick_split@0 {
-            compatible = "zmk,input-split";
-            reg = <0>;
-        };
-    };
+
+    
 };
 
 &pro_micro_i2c {
